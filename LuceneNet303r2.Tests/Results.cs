@@ -1,6 +1,6 @@
-﻿using System;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
 using System.Collections.Generic;
-using FluentAssertions;
 
 namespace LuceneNet303r2Tests
 {
@@ -33,20 +33,13 @@ namespace LuceneNet303r2Tests
 	{
 		public static void AssertEquiv(this SearchResults expected, SearchResults actual)
 		{
-			actual.QtyHits.Should().Be(expected.QtyHits);
-			actual.Hits.Count.Should().Be(expected.Hits.Count);
+			Assert.AreEqual(expected.QtyHits, actual.QtyHits);
+			Assert.HasCount(expected.Hits.Count, actual.Hits);
 
 			for (var i = 0; i < actual.Hits.Count; i++)
 			{
-				actual.Hits[i].Score.Should().Be(expected.Hits[i].Score);
-
-				actual.Hits[i].HitFields.Count.Should().Be(expected.Hits[i].HitFields.Count);
-
-				for (var j = 0; j < actual.Hits[i].HitFields.Count; j++)
-				{
-					actual.Hits[i].HitFields[j].name.Should().Be(expected.Hits[i].HitFields[j].name);
-					actual.Hits[i].HitFields[j].value.Should().Be(expected.Hits[i].HitFields[j].value);
-				}
+				Assert.AreEqual(expected.Hits[i].Score, actual.Hits[i].Score);
+				Assert.AreSequenceEqual(expected.Hits[i].HitFields, actual.Hits[i].HitFields, EqualityComparer<(string name, string value)>.Create((a,b) => a.name == b.name && a.value == b.value));
 			}
 		}
 	}

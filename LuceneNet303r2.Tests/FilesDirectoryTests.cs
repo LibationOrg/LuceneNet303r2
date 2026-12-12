@@ -1,7 +1,5 @@
 ﻿// do not use System.IO -- name conflicts with Lucene. Esp Directory
 //     using System.IO;
-using System.Linq;
-using FluentAssertions;
 
 using Lucene.Net.Store;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -41,9 +39,9 @@ namespace LuceneNet303r2Tests
 		[TestMethod]
 		public void VerifyDirectory()
 		{
-			System.IO.Directory.Exists(directoryPath).Should().BeTrue();
-			System.IO.Directory.EnumerateDirectories(directoryPath).Count().Should().Be(0);
-			System.IO.Directory.EnumerateFiles(directoryPath).Count().Should().Be(0);
+			Assert.IsTrue(System.IO.Directory.Exists(directoryPath));
+			Assert.IsEmpty(System.IO.Directory.EnumerateDirectories(directoryPath));
+			Assert.IsEmpty(System.IO.Directory.EnumerateFiles(directoryPath));
 		}
 	}
 }
