@@ -19,19 +19,17 @@ jobs:
       packages: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Setup dotnet
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.x
-          # Authenticates packages to push to GPR
-          source-url: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
-        env:
-          NUGET_AUTH_TOKEN: '%NUGET_AUTH_TOKEN%'
+      - name: Decode Strong Name Private Key
+        run: base64 --decode <<< ${{ secrets.SN_PRIVATE_KEY }} > private.snk
       - name: Install dependencies
         run: dotnet restore
       - name: Build
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build --configuration Release --no-restore -p:PublicSign=false -p:AssemblyOriginatorKeyFile=../private.snk
       - name: Test
         run: dotnet test --no-restore --verbosity normal
       - name: Pack
